@@ -1,0 +1,16 @@
+[Unit]
+Description=Truck routing API (gunicorn)
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/truck-routing/backend
+EnvironmentFile=/opt/truck-routing/backend/.env
+# Threads, not just processes: each request mostly waits on OSRM/Open-Meteo.
+# Timeout covers slow cold routing requests on the public OSRM server.
+ExecStart=/opt/truck-routing/backend/.venv/bin/gunicorn config.wsgi:application \
+    --bind 127.0.0.1:8001 --workers 2 --threads 8 --timeout 90
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
