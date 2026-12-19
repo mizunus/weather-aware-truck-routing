@@ -28,12 +28,12 @@ export default function App() {
   // Progress copy so the 5–15 s wait (mostly the public routing server) feels purposeful.
   useEffect(() => {
     if (!loading) return
-    setStage(0)
     const t = setInterval(() => setStage((s) => Math.min(s + 1, STAGES.length - 1)), 3500)
     return () => clearInterval(t)
   }, [loading])
 
   const submit = async (req: PlanRequest) => {
+    setStage(0)
     setLoading(true)
     setError(null)
     setPlaying(false)
@@ -60,7 +60,7 @@ export default function App() {
   const heatGeo = useMemo(() => (heat ? heatmapGeoJSON(heat) : null), [heat])
   const heatSpacing = useMemo(() => gridSpacingMi(heat), [heat])
   const route = plan?.routes.find((r) => r.id === selected)
-  const heatStart = useMemo(() => new Date(heat?.start ?? plan?.departure ?? Date.now()), [heat, plan])
+  const heatStart = useMemo(() => new Date(heat?.start ?? plan?.departure ?? 0), [heat, plan])
 
   const truck = useMemo(() => {
     if (!route || !heat || !showHeat) return null

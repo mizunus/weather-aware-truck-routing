@@ -41,7 +41,9 @@ export function MapView(props: Props) {
   const truckMarker = useRef<maplibregl.Marker | null>(null)
   const endMarkers = useRef<maplibregl.Marker[]>([])
   const selectRef = useRef(onSelectRoute)
-  selectRef.current = onSelectRoute
+  useEffect(() => {
+    selectRef.current = onSelectRoute
+  }, [onSelectRoute])
 
   // ---- one-time map setup
   useEffect(() => {

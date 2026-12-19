@@ -41,8 +41,11 @@ export function TripForm({ loading, onSubmit }: Props) {
   const [load, setLoad] = useState(35_000)
   const [intervalMi, setIntervalMi] = useState<(typeof INTERVALS)[number]>(25)
 
-  const now = new Date()
-  const maxDeparture = new Date(now.getTime() + 12 * 86400_000)
+  // Bounds for the picker, fixed at mount so renders stay pure.
+  const [[minDeparture, maxDeparture]] = useState(() => {
+    const now = new Date()
+    return [toLocalInput(now), toLocalInput(new Date(now.getTime() + 12 * 86400_000))]
+  })
   const ready = origin && destination && departure && !loading
 
   const submit = (e: React.FormEvent) => {
@@ -95,8 +98,8 @@ export function TripForm({ loading, onSubmit }: Props) {
           id="departure"
           type="datetime-local"
           value={departure}
-          min={toLocalInput(now)}
-          max={toLocalInput(maxDeparture)}
+          min={minDeparture}
+          max={maxDeparture}
           onChange={(e) => setDeparture(e.target.value)}
           required
         />
